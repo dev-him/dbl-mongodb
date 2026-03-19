@@ -1,38 +1,251 @@
-.App {
-  text-align: center;
+/* --- CSS Fonts --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+:root {
+  --primary-color: #000000;
+  --primary-hover: #272323;
+  --secondary-color: #f59e0b;
+  --danger-color: #ef4444;
+  --text-dark: #1f2937;
+  --text-light: #ffffff;
+  --border-color: #e5e7eb;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+/* --- CSS Background & CSS Fonts --- */
+body {
+  font-family: 'Poppins', sans-serif;
+  /* Minimal background gradient */
+  background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+  color: var(--text-dark);
   min-height: 100vh;
+}
+
+.App {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px 15px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.header h1 {
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+.container {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  gap: 25px;
 }
 
-.App-link {
-  color: #61dafb;
+.form-container,
+.list-container {
+  background: var(--text-light);
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+h2 {
+  margin-bottom: 15px;
+  color: #374151;
+  font-weight: 600;
+}
+
+.book-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.book-form input {
+  padding: 10px 14px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 15px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.book-form input:focus {
+  border-color: var(--primary-color);
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 5px;
+}
+
+button {
+  font-family: 'Poppins', sans-serif;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.submit-btn {
+  background-color: var(--primary-color);
+  color: var(--text-light);
+  flex: 1;
+}
+
+.submit-btn:hover {
+  background-color: var(--primary-hover);
+}
+
+.cancel-btn {
+  background-color: #d1d5db;
+  color: var(--text-dark);
+  flex: 1;
+}
+
+.cancel-btn:hover {
+  background-color: #9ca3af;
+}
+
+/* --- CSS Tables --- */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.books-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  background-color: var(--text-light);
+}
+
+.books-table th,
+.books-table td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.books-table th {
+  background-color: #f9fafb;
+  font-weight: 600;
+  color: #4b5563;
+}
+
+.books-table tr:hover {
+  background-color: #f3f4f6;
+}
+
+.action-cell {
+  display: flex;
+  gap: 8px;
+}
+
+.edit-btn {
+  background-color: var(--secondary-color);
+  color: var(--text-dark);
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+.edit-btn:hover {
+  background-color: #d97706;
+  color: var(--text-light);
+}
+
+.delete-btn {
+  background-color: var(--danger-color);
+  color: var(--text-light);
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+.delete-btn:hover {
+  background-color: #b91c1c;
+}
+
+/* --- CSS Links --- */
+.footer {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.custom-link {
+  color: var(--primary-color);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s ease, text-decoration 0.2s ease;
+}
+
+.custom-link:hover {
+  color: var(--primary-hover);
+  text-decoration: underline;
+}
+
+/* --- Responsive Web Design --- */
+@media (max-width: 600px) {
+  .books-table thead {
+    display: none;
+    /* Hide table headers on small screens */
   }
-  to {
-    transform: rotate(360deg);
+
+  .books-table,
+  .books-table tbody,
+  .books-table tr,
+  .books-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .books-table tr {
+    margin-bottom: 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 10px;
+    background: #fff;
+  }
+
+  .books-table td {
+    text-align: right;
+    padding: 8px;
+    position: relative;
+    border-bottom: none;
+  }
+
+  /* Add data labels before each cell content on mobile */
+  .books-table td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 10px;
+    width: calc(50% - 20px);
+    text-align: left;
+    font-weight: 600;
+    color: #4b5563;
+  }
+
+  .action-cell {
+    justify-content: flex-end;
+    margin-top: 5px;
+  }
+
+  .App {
+    padding: 10px;
   }
 }
