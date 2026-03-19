@@ -1,8 +1,8 @@
 {
-  "name": "create-library-manager",
+  "name": "dbl-mongodb",
   "version": "1.0.0",
   "bin": {
-    "create-library-manager": "./bin/cli.js"
+    "dbl-mongodb": "./bin/cli.js"
   },
   "dependencies": {
     "@testing-library/dom": "^10.4.1",

@@ -8,7 +8,7 @@ const projectName = process.argv[2];
 
 if (!projectName) {
   console.log("Please provide a project name!");
-  console.log("Example: npx create-library-manager my-first-library");
+  console.log("Example: npx dbl-mongodb my-app");
   process.exit(1);
 }
 
